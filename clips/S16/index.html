@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1920, height=1080"/>
+<script src="assets/vendor/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+@font-face{font-family:Montserrat;src:url(assets/fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Inter;src:url(assets/fonts/Inter.ttf);font-weight:100 900}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#07090d}
+#root{position:absolute;inset:0;overflow:hidden;font-family:Montserrat;color:#fff;
+ background:radial-gradient(ellipse at 30% 25%,#1d2a3c 0%,#0c121b 45%,#05070a 100%)}
+.bgg{position:absolute;inset:-60px;background:radial-gradient(circle at 68% 70%,rgba(255,140,40,.12),transparent 40%),radial-gradient(circle at 20% 30%,rgba(80,140,220,.12),transparent 45%)}
+.gridl{position:absolute;inset:0;opacity:.07;background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);background-size:96px 96px}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.6))}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.08;mix-blend-mode:overlay}
+.tag{position:absolute;display:inline-block;background:#0d0d0d;color:#fff;font:700 30px Montserrat;letter-spacing:.06em;padding:9px 20px;white-space:nowrap;box-shadow:0 0 0 1.5px rgba(255,255,255,.55),0 12px 30px rgba(0,0,0,.5)}
+.tag.y{background:#ffd23f;color:#111;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.tag.r{background:#d62828;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.tag.g{background:#1f8f45;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.sm{position:absolute;font:700 24px Inter;color:#cfd6df;letter-spacing:.06em;white-space:nowrap}
+.panel{position:absolute;left:90px;top:200px;width:760px;height:760px;border-radius:24px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 2px rgba(255,255,255,.08)}
+</style></head>
+<body><div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1920" data-height="1080">
+<div class="bgg" id="bgg" data-layout-ignore></div><div class="gridl" data-layout-ignore></div>
+<div class="panel" id="panel" style="opacity:0"></div>
+<div class="tag y" id="ttl" style="left:90px;top:80px;opacity:0;font-size:38px">LESS PRESSURE = LOWER BOILING POINT</div>
+
+<svg id="art" width="1920" height="1080" style="position:absolute;left:0;top:0">
+ <defs>
+  <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5c6773"/><stop offset=".35" stop-color="#b9c3cd"/><stop offset=".6" stop-color="#7c8792"/><stop offset="1" stop-color="#3d454e"/></linearGradient>
+  <linearGradient id="inside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121a24"/><stop offset="1" stop-color="#1b1410"/></linearGradient>
+  <linearGradient id="therm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3d3d"/><stop offset=".3" stop-color="#ff9f1c"/><stop offset=".6" stop-color="#ffd23f"/><stop offset="1" stop-color="#43d16b"/></linearGradient>
+  <radialGradient id="heat" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a1c" stop-opacity=".9"/><stop offset="1" stop-color="#ff3d00" stop-opacity="0"/></radialGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <clipPath id="tankc"><rect x="1612" y="642" width="196" height="236" rx="14"/></clipPath>
+  <clipPath id="towc"><rect x="1126" y="206" width="248" height="688" rx="110"/></clipPath>
+ </defs>
+
+ <!-- LEFT: pressure gauge -->
+ <g id="gauge" transform="translate(290,470)">
+  <circle r="150" fill="#0d1117" stroke="#dfe7ef" stroke-width="8"/>
+  <path d="M -120 70 A 140 140 0 1 1 120 70" fill="none" stroke="#2a3340" stroke-width="18"/>
+  <path d="M -120 70 A 140 140 0 0 1 -136 -30" fill="none" stroke="#43d16b" stroke-width="18"/>
+  <path d="M 136 -30 A 140 140 0 0 1 120 70" fill="none" stroke="#ff6b3d" stroke-width="18"/>
+  <text x="-92" y="112" font-family="Montserrat" font-weight="800" font-size="24" fill="#43d16b" text-anchor="middle">VACUUM</text>
+  <text x="96" y="112" font-family="Montserrat" font-weight="800" font-size="24" fill="#ff8a5c" text-anchor="middle">AIR</text>
+  <g id="needle"><path d="M -8 0 L 0 -118 L 8 0 Z" fill="#ffd23f"/><circle r="16" fill="#ffd23f"/></g>
+ </g>
+ <!-- LEFT: thermometer -->
+ <g id="thermo">
+  <rect x="610" y="260" width="46" height="560" rx="23" fill="#0d1117" stroke="#dfe7ef" stroke-width="6"/>
+  <rect x="622" y="272" width="22" height="536" rx="11" fill="url(#therm)" opacity=".9"/>
+  <circle cx="633" cy="850" r="42" fill="#ff3d3d" stroke="#dfe7ef" stroke-width="6"/>
+  <rect x="560" y="266" width="44" height="150" fill="#ff3d3d" opacity=".18"/>
+  <text x="582" y="345" font-family="Montserrat" font-weight="800" font-size="22" fill="#ff6b6b" text-anchor="middle" transform="rotate(-90 582 345)">BURN ZONE</text>
+  <g id="mark"><path d="M 668 0 L 700 -18 L 700 18 Z" fill="#fff"/></g>
+ </g>
+
+ <!-- RIGHT: vacuum tower cutaway -->
+ <g id="tower">
+  <rect x="1110" y="190" width="280" height="720" rx="124" fill="url(#steel)"/>
+  <rect x="1126" y="206" width="248" height="688" rx="110" fill="url(#inside)"/>
+  <g clip-path="url(#towc)">
+   <g stroke="#7c8792" stroke-width="6" opacity=".7">
+    <line x1="1126" y1="380" x2="1374" y2="380" stroke-dasharray="30 14"/><line x1="1126" y1="500" x2="1374" y2="500" stroke-dasharray="30 14"/><line x1="1126" y1="620" x2="1374" y2="620" stroke-dasharray="30 14"/><line x1="1126" y1="740" x2="1374" y2="740" stroke-dasharray="30 14"/>
+   </g>
+   <rect x="1126" y="790" width="248" height="110" fill="#0a0a0a"/>
+   <path id="surf" d="M1126 792 Q1188 780 1250 792 T1374 792 V800 H1126 Z" fill="#1a1a1a"/>
+   <g id="vap"></g>
+  </g>
+  <ellipse id="heater" cx="1250" cy="935" rx="190" ry="60" fill="url(#heat)" opacity="0"/>
+  <!-- condenser coil -->
+  <path id="coil" d="M1170 260 L1200 285 L1230 260 L1260 285 L1290 260 L1320 285 L1340 270" fill="none" stroke="#7fd3ff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" opacity="0"/>
+  <!-- side pipe to tank -->
+  <path d="M1374 300 H1710 V640" fill="none" stroke="#5c6773" stroke-width="26" stroke-linejoin="round"/>
+  <path id="pipeIn" d="M1374 300 H1710 V640" fill="none" stroke="#1b232c" stroke-width="14" stroke-linejoin="round"/>
+  <!-- tank -->
+  <rect x="1600" y="630" width="220" height="260" rx="22" fill="#0d1117" stroke="#dfe7ef" stroke-width="6"/>
+  <g clip-path="url(#tankc)"><rect id="tankfill" x="1612" y="878" width="196" height="240" fill="#f3d36b" opacity=".92"/><rect x="1630" y="650" width="16" height="220" fill="#fff" opacity=".12"/></g>
+  <!-- bottom residue outlet -->
+  <path d="M1250 908 V990 H1080" fill="none" stroke="#5c6773" stroke-width="26" stroke-linejoin="round"/>
+  <path id="resIn" d="M1250 908 V990 H1080" fill="none" stroke="#0a0a0a" stroke-width="14" stroke-linejoin="round" stroke-dasharray="320" stroke-dashoffset="320"/>
+  <!-- air-out arrows -->
+  <g id="air" opacity="0" stroke="#cfd6df" stroke-width="6" fill="none" stroke-linecap="round">
+   <path d="M1180 190 L1120 120"/><path d="M1120 120 L1150 124 M1120 120 L1124 150"/>
+   <path d="M1250 186 L1250 100"/><path d="M1250 100 L1230 122 M1250 100 L1270 122"/>
+  </g>
+  <g id="drops"></g>
+ </g>
+</svg>
+
+<div class="sm" id="gl" style="left:200px;top:640px;opacity:0">PRESSURE</div>
+<div class="tag r" id="mkR" style="left:710px;top:0;opacity:0">350 °C+  BURNS</div>
+<div class="tag g" id="mkG" style="left:710px;top:0;opacity:0">BOILS LOWER • NO BURNING</div>
+
+<div class="tag" id="tT" style="left:1420px;top:400px;opacity:0">VACUUM TOWER</div>
+<div class="tag" id="tA" style="left:1290px;top:70px;opacity:0">AIR OUT</div>
+<div class="tag" id="tV" style="left:1420px;top:470px;opacity:0">OIL VAPOUR RISES</div>
+<div class="tag" id="tC" style="left:1420px;top:200px;opacity:0">COOLED → LIQUID</div>
+<div class="tag y" id="tL" style="left:1560px;top:908px;opacity:0">LUBE OIL CUT</div>
+<div class="tag" id="tR" style="left:820px;top:964px;opacity:0">BLACK RESIDUE STAYS</div>
+
+<div class="vig" data-layout-ignore></div>
+<svg class="grain" data-layout-ignore width="1920" height="1080"><filter id="gf"><feTurbulence id="grainT" type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="1"/></filter><rect width="1920" height="1080" filter="url(#gf)"/></svg>
+
+<script>
+(function(){
+const DUR=10, NS='http://www.w3.org/2000/svg';
+const tl=gsap.timeline({paused:true});
+tl.fromTo('#bgg',{x:-30,y:-10},{x:30,y:10,duration:DUR,ease:'none'},0);
+const gt=document.getElementById('grainT');const g={s:0};tl.to(g,{s:DUR*24,duration:DUR,ease:'none',onUpdate:()=>gt.setAttribute('seed',String(Math.floor(g.s)%97))},0);
+const pop=(sel,at)=>tl.fromTo(sel,{opacity:0,y:12},{opacity:1,y:0,duration:.3,ease:'power2.out'},at);
+
+tl.fromTo('#panel',{opacity:0},{opacity:1,duration:.4},0);
+tl.fromTo(['#gauge','#thermo'],{opacity:0,scale:.9,transformOrigin:'50% 50%'},{opacity:1,scale:1,duration:.45,stagger:.1,ease:'back.out(1.6)'},0.05);
+tl.fromTo('#tower',{opacity:0,x:60},{opacity:1,x:0,duration:.55,ease:'power2.out'},0.15);
+pop('#ttl',0.25);pop('#gl',0.4);pop('#tT',0.6);
+
+// gauge needle: AIR (+70deg) -> VACUUM (-110deg)
+const N={a:112};const nd=()=>document.getElementById('needle').setAttribute('transform',`rotate(${N.a})`);nd();
+tl.to(N,{a:-112,duration:1.8,ease:'power2.inOut',onUpdate:nd},0.9);
+tl.to('#air',{opacity:1,duration:.3},0.8);pop('#tA',0.9);
+tl.to('#air',{opacity:0,duration:.4},3.4);tl.to('#tA',{opacity:0,duration:.4},3.4);
+
+// boiling-point marker: burn zone -> lower
+const M={y:310};const mk=()=>{document.getElementById('mark').setAttribute('transform',`translate(0,${M.y})`);
+ ['mkR','mkG'].forEach(id=>document.getElementById(id).style.top=(M.y-26)+'px')};mk();
+tl.to('#mark',{opacity:1,duration:.01},0);
+pop('#mkR',1.0);
+tl.to(M,{y:640,duration:1.6,ease:'power2.inOut',onUpdate:mk},1.9);
+tl.to('#mkR',{opacity:0,duration:.25},2.0);
+pop('#mkG',3.1);
+
+// heater + vapour
+tl.to('#heater',{opacity:1,duration:.6},3.0);
+pop('#tV',3.6);
+tl.to('#coil',{opacity:1,duration:.4},4.4);pop('#tC',4.6);
+tl.to('#tV',{opacity:0,duration:.3},6.4);
+pop('#tL',6.2);
+tl.to('#tankfill',{y:-220,duration:3.4,ease:'power1.inOut'},5.8);
+tl.to('#resIn',{strokeDashoffset:0,duration:1.0,ease:'power1.in'},8.0);
+pop('#tR',8.3);
+
+// particles
+const VG=document.getElementById('vap');const vp=[];
+for(let i=0;i<34;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('r',5+(i%4)*2);c.setAttribute('fill','#f7c548');c.setAttribute('opacity',0);VG.appendChild(c);vp.push({c,ph:(i*0.37)%1,xo:(i*47)%200-100,w:0.8+(i%5)*.3})}
+const DG=document.getElementById('drops');const pipe=document.getElementById('pipeIn'),PL=pipe.getTotalLength();const dr=[];
+for(let i=0;i<9;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('r',8);c.setAttribute('fill','#f3d36b');c.setAttribute('opacity',0);DG.appendChild(c);dr.push(c)}
+const surf=document.getElementById('surf');
+function draw(t){
+ const on=Math.max(0,Math.min(1,(t-3.3)/0.8));
+ vp.forEach(o=>{const u=((t-3.3)*0.32+o.ph)%1;if(t<3.3){o.c.setAttribute('opacity',0);return}
+  const y=780-u*500;o.c.setAttribute('cy',y);o.c.setAttribute('cx',1250+o.xo*0.9+Math.sin(t*o.w*2+o.ph*6)*14);
+  const fade=u>.85?(1-u)/.15:1;o.c.setAttribute('opacity',(.75*on*fade).toFixed(3));
+  o.c.setAttribute('fill',u>.8?'#f3d36b':'#f7c548')});
+ const pon=Math.max(0,Math.min(1,(t-5.0)/0.5));
+ dr.forEach((c,i)=>{const u=((t-5.0)*0.45+i/9)%1;if(t<5.0){c.setAttribute('opacity',0);return}const p=pipe.getPointAtLength(u*PL);c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);c.setAttribute('opacity',pon)});
+ const a=Math.sin(t*3)*6*on;surf.setAttribute('d',`M1126 792 Q1188 ${780-a} 1250 792 T1374 792 V800 H1126 Z`);
+}
+const S0={t:0};tl.to(S0,{t:DUR,duration:DUR,ease:'none',onUpdate:()=>draw(S0.t)},0);draw(0);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
+})();
+</script>
+</div></body></html>

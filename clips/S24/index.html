@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1920, height=1080"/>
+<script src="assets/vendor/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+@font-face{font-family:Montserrat;src:url(assets/fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Inter;src:url(assets/fonts/Inter.ttf);font-weight:100 900}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#07090d}
+#root{position:absolute;inset:0;overflow:hidden;font-family:Montserrat;color:#fff;
+ background:radial-gradient(ellipse at 30% 25%,#1d2a3c 0%,#0c121b 45%,#05070a 100%)}
+.bgg{position:absolute;inset:-60px;background:radial-gradient(circle at 75% 55%,rgba(242,182,50,.12),transparent 42%),radial-gradient(circle at 20% 60%,rgba(120,80,40,.14),transparent 45%)}
+.gridl{position:absolute;inset:0;opacity:.07;background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);background-size:96px 96px}
+.sweep{position:absolute;top:-200px;left:-900px;width:600px;height:1500px;transform:rotate(18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent)}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.6))}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.08;mix-blend-mode:overlay}
+.panel{position:absolute;top:200px;width:860px;height:700px;border-radius:26px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 2px rgba(255,255,255,.08)}
+.tag{position:absolute;display:inline-block;background:#0d0d0d;color:#fff;font:700 30px Montserrat;letter-spacing:.06em;padding:9px 20px;white-space:nowrap;box-shadow:0 0 0 1.5px rgba(255,255,255,.55),0 12px 30px rgba(0,0,0,.5)}
+.tag.y{background:#ffd23f;color:#111;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.num{position:absolute;font:800 120px/1 Montserrat;letter-spacing:.01em;text-shadow:0 10px 40px rgba(0,0,0,.6);white-space:nowrap}
+.unit{font-size:56px;margin-left:10px}
+.ttl{position:absolute;left:0;right:0;top:70px;text-align:center}
+.ttl span{display:inline-block;background:#ffd23f;color:#111;font:800 44px Montserrat;letter-spacing:.08em;padding:12px 30px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.end{position:absolute;left:0;right:0;top:930px;text-align:center;font:800 76px Montserrat;letter-spacing:.06em;opacity:0}
+.end b{color:#8a8f96}.end i{font-style:normal;color:#ffd23f;text-shadow:0 0 30px rgba(255,210,63,.6)}
+</style></head>
+<body><div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1920" data-height="1080">
+<div class="bgg" id="bgg" data-layout-ignore></div><div class="gridl" data-layout-ignore></div><div class="sweep" id="sweep" data-layout-ignore></div>
+<div class="ttl"><span id="ttl" style="opacity:0">THE SHOCKING NUMBER</span></div>
+
+<div class="panel" id="pL" style="left:70px;opacity:0"></div>
+<div class="panel" id="pR" style="left:990px;opacity:0"></div>
+
+<svg id="art" width="1920" height="1080" style="position:absolute;left:0;top:0">
+ <defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c98a12"/><stop offset=".45" stop-color="#f7c548"/><stop offset="1" stop-color="#b87a0c"/></linearGradient>
+  <linearGradient id="crude" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a180a"/><stop offset=".5" stop-color="#5a3a1c"/><stop offset="1" stop-color="#1e1208"/></linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="16" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ </defs>
+ <g id="drops"></g>
+ <g id="arL" opacity="0" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M600 520 H690"/><path d="M665 495 L695 520 L665 545"/></g>
+ <g id="arR" opacity="0" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M1520 520 H1610"/><path d="M1585 495 L1615 520 L1585 545"/></g>
+ <g id="bottles"></g>
+ <rect id="win" x="990" y="200" width="860" height="700" rx="26" fill="none" stroke="#43d16b" stroke-width="8" opacity="0" filter="url(#glow)"/>
+</svg>
+
+<div class="num" id="nL" style="left:120px;top:735px;opacity:0;color:#d9a46a"><span id="cL">0</span><span class="unit">L</span></div>
+<div class="tag" id="tCr" style="left:120px;top:236px;opacity:0">CRUDE OIL</div>
+<div class="tag y" id="tGL" style="left:690px;top:790px;opacity:0">1 L BASE OIL</div>
+
+<div class="num" id="nR" style="left:1060px;top:735px;opacity:0;color:#e6e6e6">1.5<span class="unit">L</span></div>
+<div class="tag" id="tUs" style="left:1040px;top:236px;opacity:0">USED BLACK OIL</div>
+<div class="tag y" id="tGR" style="left:1610px;top:790px;opacity:0">1 L BASE OIL</div>
+
+<div class="end" id="end"><b>BLACK</b> → <i>GOLD</i></div>
+
+<div class="vig" data-layout-ignore></div>
+<svg class="grain" data-layout-ignore width="1920" height="1080"><filter id="gf"><feTurbulence id="grainT" type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="1"/></filter><rect width="1920" height="1080" filter="url(#gf)"/></svg>
+
+<script>
+(function(){
+const DUR=15, NS='http://www.w3.org/2000/svg';
+const tl=gsap.timeline({paused:true});
+tl.fromTo('#bgg',{x:-30,y:-10},{x:30,y:10,duration:DUR,ease:'none'},0);
+tl.fromTo('#sweep',{x:0},{x:3200,duration:5,ease:'power1.inOut'},0.1);
+const gt=document.getElementById('grainT');const g={s:0};tl.to(g,{s:DUR*24,duration:DUR,ease:'none',onUpdate:()=>gt.setAttribute('seed',String(Math.floor(g.s)%97))},0);
+const pop=(sel,at)=>tl.fromTo(sel,{opacity:0,y:14},{opacity:1,y:0,duration:.35,ease:'back.out(1.8)'},at);
+
+// bottle factory
+const BP='M40 0 H80 V30 Q80 42 96 52 Q120 66 120 96 V208 Q120 220 108 220 H12 Q0 220 0 208 V96 Q0 66 24 52 Q40 42 40 30 Z';
+let bid=0;
+function bottle(x,y,s,fill,frac){const id='b'+(bid++);const G=document.getElementById('bottles');
+ const o=document.createElementNS(NS,'g');o.setAttribute('transform',`translate(${x},${y}) scale(${s})`);G.appendChild(o);
+ const g=document.createElementNS(NS,'g');g.id=id;
+ const top=220-196*frac;
+ g.innerHTML=`<clipPath id="c${id}"><path d="${BP}"/></clipPath>
+  <path d="${BP}" fill="rgba(255,255,255,.06)"/>
+  <rect clip-path="url(#c${id})" x="0" y="${top}" width="120" height="${220-top}" fill="${fill}"/>
+  <rect x="14" y="90" width="10" height="100" rx="5" fill="#fff" opacity=".22"/>
+  <path d="${BP}" fill="none" stroke="#dfe7ef" stroke-width="${5/s}"/>
+  <rect x="36" y="-18" width="48" height="22" rx="5" fill="#2b3440" stroke="#dfe7ef" stroke-width="${3/s}"/>`;
+ o.appendChild(g);g.setAttribute('opacity',0);return '#'+id}
+
+// LEFT: 50 crude drops (10 x 5) then "50+"
+const DG=document.getElementById('drops');const drops=[];
+const DP='M0 -26 C 12 -10 18 0 18 10 A18 18 0 0 1 -18 10 C -18 0 -12 -10 0 -26 Z';
+for(let r=0;r<5;r++)for(let c=0;c<10;c++){const p=document.createElementNS(NS,'path');p.setAttribute('d',DP);p.setAttribute('fill','url(#crude)');p.setAttribute('stroke','#9a7044');p.setAttribute('stroke-width',2);
+ p.setAttribute('transform',`translate(${140+c*46},${350+r*64})`);p.setAttribute('opacity',0);DG.appendChild(p);drops.push(p)}
+const gL=bottle(720,410,1.55,'url(#gold)',.92);
+
+tl.fromTo('#ttl',{opacity:0,scale:.8},{opacity:1,scale:1,duration:.45,ease:'back.out(2)'},0.2);
+tl.to(['#pL'],{opacity:1,duration:.4},1.9);
+pop('#tCr',2.1);
+tl.to('#nL',{opacity:1,duration:.3},2.3);
+drops.forEach((d,i)=>tl.fromTo(d,{opacity:0,scale:0,transformOrigin:'50% 50%'},{opacity:1,scale:1,duration:.18,ease:'back.out(3)'},2.4+i*0.042));
+const C={v:0};tl.to(C,{v:50,duration:2.1,ease:'none',onUpdate:()=>{document.getElementById('cL').textContent=Math.round(C.v)}},2.4);
+tl.add(()=>{},4.5);
+tl.call(()=>{document.getElementById('cL').textContent='50+'},null,4.55);
+tl.fromTo('#nL',{scale:1},{scale:1.12,duration:.25,yoyo:true,repeat:1,transformOrigin:'left center'},4.55);
+tl.to('#arL',{opacity:1,duration:.3},5.2);
+tl.fromTo(gL,{opacity:0,y:30},{opacity:1,y:0,duration:.45,ease:'back.out(1.8)'},5.4);
+pop('#tGL',5.7);
+
+// RIGHT: 1.5 bottles of used oil
+const bk1=bottle(1090,410,1.3,'#0b0b0b',.92), bk2=bottle(1290,410,1.3,'#0b0b0b',.46);
+const gR=bottle(1640,410,1.55,'url(#gold)',.92);
+tl.to('#pR',{opacity:1,duration:.4},7.4);
+pop('#tUs',7.6);
+tl.fromTo(bk1,{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:'back.out(1.8)'},7.8);
+tl.fromTo(bk2,{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:'back.out(1.8)'},8.15);
+tl.fromTo('#nR',{opacity:0,scale:1.5,transformOrigin:'left center'},{opacity:1,scale:1,duration:.35,ease:'back.out(2)'},8.5);
+tl.to('#arR',{opacity:1,duration:.3},10.0);
+tl.fromTo(gR,{opacity:0,y:30},{opacity:1,y:0,duration:.45,ease:'back.out(1.8)'},10.2);
+pop('#tGR',10.5);
+
+// highlight right
+tl.to(['#pL','#drops','#arL','#nL','#tCr','#tGL',gL],{opacity:.3,duration:.5},11.6);
+tl.to('#win',{opacity:1,duration:.4},11.7);
+tl.fromTo('#end',{opacity:0,y:20},{opacity:1,y:0,duration:.5,ease:'power2.out'},12.4);
+tl.to('#art',{scale:1.02,transformOrigin:'50% 50%',duration:3,ease:'none'},12);
+
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
+})();
+</script>
+</div></body></html>
